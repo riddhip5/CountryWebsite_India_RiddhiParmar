@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+    <title>Landmarks & Monuments - Incredible India</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+```
+    body {
+        font-family: 'Georgia', serif;
+        line-height: 1.6;
+        color: #333;
+        background: #FFF8F0;
+    }
+
+    /* Indian Flag Strip */
+    .flag-strip {
+        height: 8px;
+        background: linear-gradient(to right, 
+            #FF9933 0%, #FF9933 33.33%, 
+            #FFFFFF 33.33%, #FFFFFF 66.66%, 
+            #138808 66.66%, #138808 100%);
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 2000;
+    }
+
+    /* Navigation - Same as homepage */
+    nav {
+        background: linear-gradient(135deg, #2C3E50 0%, #34495E 100%);
+        padding: 1rem 0;
+        position: sticky;
+        top: 8px;
+        z-index: 1000;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        border-bottom: 4px solid #FF9933;
+    }
+
+    .nav-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .flag-icon {
+        width: 50px;
+        height: 33px;
+        border: 2px solid white;
+        border-radius: 3px;
+        background: linear-gradient(to bottom, 
+            #FF9933 0%, #FF9933 33.33%, 
+            #FFFFFF 33.33%, #FFFFFF 66.66%, 
+            #138808 66.66%, #138808 100%);
+        position: relative;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    .flag-icon::after {
+        content: '☸';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: #000080;
+        font-size: 12px;
+    }
+
+    .logo-text {
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: #FF9933;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+    }
+
+    .nav-links a {
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        padding: 0.7rem 1.5rem;
+        border-radius: 25px;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+    }
+
+    .nav-links a:hover {
+        background: rgba(255, 153, 51, 0.2);
+        border: 2px solid #FF9933;
+        transform: translateY(-2px);
+    }
+
+    .nav-links a.active {
+        background: #FF9933;
+        color: white;
+        box-shadow: 0 4px 10px rgba(255, 153, 51, 0.4);
+    }
+
+    /* Page Header */
+    .page-header {
+        background: linear-gradient(135deg, #FF9933 0%, #FF7700 100%);
+        color: white;
+        padding: 4rem 5%;
+        text-align: center;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+
+    .page-header h1 {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+        text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+    }
+
+    .page-header p {
+        font-size: 1.5rem;
+        opacity: 0.95;
+    }
+
+    /* Container */
+    .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 4rem 5%;
+    }
+
+    /* Content Sections with Flexbox */
+    .content-section {
+        display: flex;
+        gap: 3rem;
+        margin-bottom: 5rem;
+        align-items: center;
+        background: white;
+        padding: 3rem;
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        border-left: 5px solid #FF9933;
+        flex-wrap: wrap;
+    }
+
+    .content-section:nth-child(even) {
+        flex-direction: row-reverse;
+        border-left: none;
+        border-right: 5px solid #138808;
+    }
+
+    .content-text {
+        flex: 1;
+        min-width: 300px;
+    }
+
+    .content-text h2 {
+        font-size: 2.5rem;
+        color: #FF9933;
+        margin-bottom: 1.5rem;
+        position: relative;
+        padding-bottom: 1rem;
+    }
+
+    .content-text h2::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100px;
+        height: 4px;
+        background: linear-gradient(to right, #FF9933, #138808);
+    }
+
+    .content-text p {
+        color: #555;
+        line-height: 1.9;
+        margin-bottom: 1.3rem;
+        font-size: 1.1rem;
+    }
+
+    .content-image {
+        flex: 1;
+        min-width: 300px;
+        height: 400px;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 8rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .content-image:hover {
+        transform: scale(1.05) rotate(2deg);
+        box-shadow: 0 15px 45px rgba(0,0,0,0.25);
+    }
+
+    .content-section:nth-child(1) .content-image {
+        background: linear-gradient(135deg, #FFE5CC 0%, #FFCCAA 50%, #FF9933 100%);
+    }
+
+    .content-section:nth-child(2) .content-image {
+        background: linear-gradient(135deg, #FFE4B5 0%, #F4A460 50%, #CD853F 100%);
+    }
+
+    .content-section:nth-child(3) .content-image {
+        background: linear-gradient(135deg, #FFF8DC 0%, #FFE4C4 50%, #DEB887 100%);
+    }
+
+    /* Info Box */
+    .info-box {
+        background: linear-gradient(135deg, #FFF4E6 0%, #FFE0B2 100%);
+        border-left: 5px solid #FF9933;
+        padding: 2rem;
+        margin: 2rem 0;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(255, 153, 51, 0.2);
+    }
+
+    .info-box h3 {
+        color: #FF9933;
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .info-box p {
+        color: #666;
+        font-size: 1.1rem;
+    }
+
+    /* Quick Facts */
+    .facts-grid {
+        display: flex;
+        gap: 1.5rem;
+        margin: 2rem 0;
+        flex-wrap: wrap;
+    }
+
+    .fact-item {
+        flex: 1;
+        min-width: 200px;
+        background: white;
+        padding: 1.5rem;
+        border-radius: 10px;
+        border-top: 3px solid #138808;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+
+    .fact-item strong {
+        color: #FF9933;
+        font-size: 1.3rem;
+        display: block;
+        margin-bottom: 0.5rem;
+    }
+
+    /* Footer */
+    footer {
+        background: linear-gradient(135deg, #2C3E50 0%, #1a252f 100%);
+        color: white;
+        text-align: center;
+        padding: 3rem 5%;
+        margin-top: 4rem;
+        border-top: 5px solid #FF9933;
+    }
+
+    footer::before {
+        content: '';
+        position: absolute;
+        top: -5px;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(to right, 
+            #FF9933 0%, #FF9933 33.33%, 
+            #FFFFFF 33.33%, #FFFFFF 66.66%, 
+            #138808 66.66%, #138808 100%);
+    }
+
+    footer p {
+        margin: 0.8rem 0;
+        color: #95A5A6;
+    }
+
+    .footer-quote {
+        font-style: italic;
+        font-size: 1.2rem;
+        color: #ECF0F1;
+        margin: 1.5rem 0;
+    }
+</style>
+```
+
+</head>
+<body>
+    <!-- Indian Flag Strip -->
+    <div class="flag-strip"></div>
+
+```
+<!-- Navigation -->
+<nav>
+    <div class="nav-container">
+        <div class="logo">
+            <div class="flag-icon"></div>
+            <span class="logo-text">INCREDIBLE INDIA</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="landmarks.html" class="active">Landmarks</a></li>
+            <li><a href="culture.html">Culture</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Page Header -->
+<div class="page-header">
+    <h1>🕌 Landmarks & Monuments</h1>
+    <p>Journey Through India's Architectural Marvels</p>
+</div>
+
+<!-- Main Content -->
+<div class="container">
+    
+    <!-- Taj Mahal Section -->
+    <section class="content-section">
+        <div class="content-text">
+            <h2>The Taj Mahal - Symbol of Eternal Love</h2>
+            <p>The Taj Mahal, located in Agra, Uttar Pradesh, stands as one of the most iconic monuments in the world and is a UNESCO World Heritage Site. This magnificent white marble mausoleum was commissioned by Mughal Emperor Shah Jahan in 1632 in memory of his beloved wife Mumtaz Mahal, who died during childbirth. The construction took 22 years to complete and required the skilled labor of over 20,000 artisans, craftsmen, and laborers from across India and Central Asia.</p>
+            <p>The Taj Mahal is renowned for its perfect symmetry, exquisite marble inlay work featuring semi-precious stones like jade, crystal, lapis lazuli, amethyst, and turquoise, and its ethereal beauty that changes with the light throughout the day. At dawn, it appears pinkish; at noon, it shines brilliant white; and at sunset, it glows with golden hues. The monument beautifully combines elements from Persian, Ottoman Turkish, and Indian architectural styles, making it a true masterpiece of Mughal architecture.</p>
+            
+            <div class="info-box">
+                <h3>✨ Did You Know?</h3>
+                <p>The Taj Mahal attracts 7-8 million visitors annually, making it India's most visited tourist destination! The four minarets are designed to lean slightly outward so that in the event of an earthquake, they would fall away from the main tomb structure.</p>
+            </div>
+
+            <div class="facts-grid">
+                <div class="fact-item">
+                    <strong>Built</strong>
+                    1632-1654
+                </div>
+                <div class="fact-item">
+                    <strong>Height</strong>
+                    73 meters (240 ft)
+                </div>
+                <div class="fact-item">
+                    <strong>Material</strong>
+                    White Marble
+                </div>
+            </div>
+        </div>
+        <div class="content-image">🕌</div>
+    </section>
+
+    <!-- Temples Section -->
+    <section class="content-section">
+        <div class="content-text">
+            <h2>Ancient Temples - Spiritual Masterpieces</h2>
+            <p>India is home to thousands of ancient temples that showcase remarkable architectural innovation, spiritual significance, and artistic brilliance. The temples of Khajuraho in Madhya Pradesh, built between 950-1050 CE by the Chandela dynasty, are famous for their nagara-style architectural symbolism and intricate stone sculptures that depict various aspects of life, spirituality, and mythology. These UNESCO World Heritage monuments represent the pinnacle of Indian temple architecture.</p>
+            <p>The Brihadeeswarar Temple in Thanjavur, Tamil Nadu, completed in 1010 CE during the Chola dynasty, features a 216-foot tower (vimana) and demonstrates extraordinary engineering prowess. The temple's massive dome is made from a single piece of granite weighing approximately 80 tons, which was transported and placed at that height using ingenious ancient techniques.</p>
+            <p>The Golden Temple (Harmandir Sahib) in Amritsar, Punjab, is the holiest site in Sikhism and a symbol of universal brotherhood. Its stunning gold-plated dome and marble architecture, surrounded by the sacred Amrit Sarovar (Pool of Nectar), welcomes over 100,000 visitors daily regardless of religion, caste, or creed. The temple complex also operates the world's largest free community kitchen (langar), serving meals to all visitors as an expression of equality and service.</p>
+        </div>
+        <div class="content-image">⛩️</div>
+    </section>
+
+    <!-- Forts Section -->
+    <section class="content-section">
+        <div class="content-text">
+            <h2>Majestic Forts & Palaces</h2>
+            <p>Rajasthan, aptly known as the "Land of Kings," houses some of India's most spectacular forts and palaces that stand as testaments to the valor, romance, and artistic sensibilities of Indian royalty. The Amber Fort (Amer Fort) in Jaipur, constructed with red sandstone and white marble in the 16th century, sits majestically on a hilltop overlooking Maota Lake. Its stunning architecture includes the Sheesh Mahal (Mirror Palace), where thousands of tiny mirrors create a dazzling effect when illuminated by even a single candle.</p>
+            <p>The Mehrangarh Fort in Jodhpur, built in 1459, is one of India's largest and most impressive forts. Rising 410 feet above the city on a rocky cliff, it houses beautifully preserved palaces with intricately carved panels, expansive courtyards, and galleries displaying royal palanquins, armor, costumes, and paintings. The fort's imposing walls and strategic location make it a marvel of medieval military architecture.</p>
+            <p>The Red Fort in Delhi, constructed by Mughal Emperor Shah Jahan in 1648, served as the main residence of Mughal emperors for nearly 200 years. Its massive red sandstone walls stretch for over 2 kilometers and enclose magnificent palaces, audience halls (Diwan-i-Am and Diwan-i-Khas), and beautiful gardens. Every year on India's Independence Day (August 15), the Prime Minister of India hoists the national flag at the fort's Lahori Gate and addresses the nation, making it a symbol of India's sovereignty and freedom.</p>
+
+            <div class="info-box">
+                <h3>🏰 Architectural Wonder</h3>
+                <p>Many of these forts have never been conquered in battle! Their strategic locations, massive walls, and innovative defense systems made them virtually impregnable fortresses.</p>
+            </div>
+        </div>
+        <div class="content-image">🏰</div>
+    </section>
+
+</div>
+
+<!-- Footer -->
+<footer>
+    <p class="footer-quote">"India's monuments are not just stones and mortar, they are stories etched in time."</p>
+    <p>© 2025 Incredible India Website | Celebrating Heritage & Architecture</p>
+</footer>
+```
+
+</body>
+</html>

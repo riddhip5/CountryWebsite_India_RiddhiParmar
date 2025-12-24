@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+    <title>Culture & Traditions - Incredible India</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+```
+    body {
+        font-family: 'Georgia', serif;
+        line-height: 1.6;
+        color: #333;
+        background: #FFF8F0;
+    }
+
+    .flag-strip {
+        height: 8px;
+        background: linear-gradient(to right, 
+            #FF9933 0%, #FF9933 33.33%, 
+            #FFFFFF 33.33%, #FFFFFF 66.66%, 
+            #138808 66.66%, #138808 100%);
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 2000;
+    }
+
+    nav {
+        background: linear-gradient(135deg, #2C3E50 0%, #34495E 100%);
+        padding: 1rem 0;
+        position: sticky;
+        top: 8px;
+        z-index: 1000;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        border-bottom: 4px solid #FF9933;
+    }
+
+    .nav-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .flag-icon {
+        width: 50px;
+        height: 33px;
+        border: 2px solid white;
+        border-radius: 3px;
+        background: linear-gradient(to bottom, 
+            #FF9933 0%, #FF9933 33.33%, 
+            #FFFFFF 33.33%, #FFFFFF 66.66%, 
+            #138808 66.66%, #138808 100%);
+        position: relative;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    .flag-icon::after {
+        content: '☸';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: #000080;
+        font-size: 12px;
+    }
+
+    .logo-text {
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: #FF9933;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+    }
+
+    .nav-links a {
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        padding: 0.7rem 1.5rem;
+        border-radius: 25px;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+    }
+
+    .nav-links a:hover {
+        background: rgba(255, 153, 51, 0.2);
+        border: 2px solid #FF9933;
+        transform: translateY(-2px);
+    }
+
+    .nav-links a.active {
+        background: #FF9933;
+        color: white;
+        box-shadow: 0 4px 10px rgba(255, 153, 51, 0.4);
+    }
+
+    .page-header {
+        background: linear-gradient(135deg, #000080 0%, #0000CD 100%);
+        color: white;
+        padding: 4rem 5%;
+        text-align: center;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+
+    .page-header h1 {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+        text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+    }
+
+    .page-header p {
+        font-size: 1.5rem;
+        opacity: 0.95;
+    }
+
+    .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 4rem 5%;
+    }
+
+    .content-section {
+        display: flex;
+        gap: 3rem;
+        margin-bottom: 5rem;
+        align-items: center;
+        background: white;
+        padding: 3rem;
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        border-left: 5px solid #000080;
+        flex-wrap: wrap;
+    }
+
+    .content-section:nth-child(even) {
+        flex-direction: row-reverse;
+        border-left: none;
+        border-right: 5px solid #FF9933;
+    }
+
+    .content-text {
+        flex: 1;
+        min-width: 300px;
+    }
+
+    .content-text h2 {
+        font-size: 2.5rem;
+        color: #000080;
+        margin-bottom: 1.5rem;
+        position: relative;
+        padding-bottom: 1rem;
+    }
+
+    .content-text h2::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100px;
+        height: 4px;
+        background: linear-gradient(to right, #000080, #FF9933);
+    }
+
+    .content-text p {
+        color: #555;
+        line-height: 1.9;
+        margin-bottom: 1.3rem;
+        font-size: 1.1rem;
+    }
+
+    .content-image {
+        flex: 1;
+        min-width: 300px;
+        height: 400px;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 8rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .content-image:hover {
+        transform: scale(1.05) rotate(-2deg);
+        box-shadow: 0 15px 45px rgba(0,0,0,0.25);
+    }
+
+    .content-section:nth-child(1) .content-image {
+        background: linear-gradient(135deg, #FFE5F0 0%, #FFB6D9 50%, #FF69B4 100%);
+    }
+
+    .content-section:nth-child(2) .content-image {
+        background: linear-gradient(135deg, #E8EAF6 0%, #C5CAE9 50%, #9FA8DA 100%);
+    }
+
+    .content-section:nth-child(3) .content-image {
+        background: linear-gradient(135deg, #FFF9E6 0%, #FFE5B4 50%, #FFD700 100%);
+    }
+
+    .highlight-box {
+        background: linear-gradient(135deg, #E8EAF6 0%, #C5CAE9 100%);
+        border-left: 5px solid #000080;
+        padding: 2rem;
+        margin: 2rem 0;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 128, 0.2);
+    }
+
+    .highlight-box h3 {
+        color: #000080;
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .highlight-box p {
+        color: #666;
+        font-size: 1.1rem;
+    }
+
+    .festival-grid {
+        display: flex;
+        gap: 1.5rem;
+        margin: 2rem 0;
+        flex-wrap: wrap;
+    }
+
+    .festival-card {
+        flex: 1;
+        min-width: 250px;
+        background: white;
+        padding: 2rem;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        text-align: center;
+        transition: all 0.3s ease;
+        border-top: 4px solid #FF9933;
+    }
+
+    .festival-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 25px rgba(255, 153, 51, 0.3);
+    }
+
+    .festival-card .icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+
+    .festival-card h4 {
+        color: #FF9933;
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .festival-card p {
+        color: #666;
+        font-size: 0.95rem;
+    }
+
+    footer {
+        background: linear-gradient(135deg, #2C3E50 0%, #1a252f 100%);
+        color: white;
+        text-align: center;
+        padding: 3rem 5%;
+        margin-top: 4rem;
+        border-top: 5px solid #FF9933;
+        position: relative;
+    }
+
+    footer::before {
+        content: '';
+        position: absolute;
+        top: -5px;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(to right, 
+            #FF9933 0%, #FF9933 33.33%, 
+            #FFFFFF 33.33%, #FFFFFF 66.66%, 
+            #138808 66.66%, #138808 100%);
+    }
+
+    footer p {
+        margin: 0.8rem 0;
+        color: #95A5A6;
+    }
+
+    .footer-quote {
+        font-style: italic;
+        font-size: 1.2rem;
+        color: #ECF0F1;
+        margin: 1.5rem 0;
+    }
+</style>
+```
+
+</head>
+<body>
+    <div class="flag-strip"></div>
+
+```
+<nav>
+    <div class="nav-container">
+        <div class="logo">
+            <div class="flag-icon"></div>
+            <span class="logo-text">INCREDIBLE INDIA</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="landmarks.html">Landmarks</a></li>
+            <li><a href="culture.html" class="active">Culture</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="page-header">
+    <h1>💃 Culture & Traditions</h1>
+    <p>Experience the Vibrant Spirit of India</p>
+</div>
+
+<div class="container">
+    
+    <section class="content-section">
+        <div class="content-text">
+            <h2>Colorful Festivals of India</h2>
+            <p>India celebrates more festivals than any other country in the world, reflecting its incredibly diverse religious, cultural, and regional heritage. Each festival has deep-rooted significance and brings communities together in joyous celebration. Diwali, known as the "Festival of Lights," is celebrated by millions of Hindus, Sikhs, and Jains across India and around the world. It symbolizes the victory of light over darkness, good over evil, and knowledge over ignorance. During Diwali, homes are cleaned and decorated with oil lamps (diyas), colorful rangoli designs adorn doorsteps, families exchange gifts and sweets, and spectacular fireworks light up the night sky.</p>
+            <p>Holi, the "Festival of Colors," marks the arrival of spring and celebrates the triumph of good over evil through the legend of Prahlad and Hiranyakashipu. This vibrant festival is celebrated with enthusiastic throwing of colored powders (gulal) and water, music, dancing, and traditional delicacies like gujiya and thandai. People of all ages, castes, and backgrounds gather in streets, parks, and homes to smear each other with colors, breaking down social barriers in a spirit of unity, forgiveness, and joy.</p>
+            
+            <div class="festival-grid">
+                <div class="festival-card">
+                    <div class="icon">🪔</div>
+                    <h4>Diwali</h4>
+                    <p>Festival of Lights celebrating victory of light over darkness</p>
+                </div>
+                <div class="festival-card">
+                    <div class="icon">🎨</div>
+                    <h4>Holi</h4>
+                    <p>Festival of Colors welcoming spring with joy and unity</p>
+                </div>
+                <div class="festival-card">
+                    <div class="icon">🌙</div>
+                    <h4>Eid</h4>
+                    <p>Islamic festival of charity, prayer, and community</p>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <h3>🎉 Unity in Celebration</h3>
+                <p>India's festivals are celebrated by people of all faiths together! During Eid, Hindu neighbors share in the feast; during Diwali, Muslim friends join the celebrations; and during Christmas, the entire nation shares in the joy. This interfaith harmony is what makes Indian culture truly unique.</p>
+            </div>
+        </div>
+        <div class="content-image">🎊</div>
+    </section>
+
+    <section class="content-section">
+        <div class="content-text">
+            <h2>Classical Arts & Dance Forms</h2>
+            <p>India has a rich tradition of classical performing arts that have been preserved and passed down through generations for thousands of years. The Sangeet Natak Akademi (India's National Academy for Music, Dance, and Drama) officially recognizes eight classical dance forms: Bharatanatyam, Kathak, Kathakali, Kuchipudi, Odissi, Manipuri, Mohiniyattam, and Sattriya. Each dance form has ancient roots dating back centuries and tells stories from Indian mythology, epics like the Ramayana and Mahabharata, and themes of devotion and spirituality through intricate hand gestures (mudras), expressive facial expressions (abhinaya), rhythmic footwork, and graceful body movements.</p>
+            <p>Bharatanatyam, one of the oldest classical dance forms, originated in the temples of Tamil Nadu over 2,000 years ago. Kathak, which developed in northern India, features complex footwork, spins, and storytelling. Kathakali from Kerala uses elaborate makeup, costumes, and dramatic expressions to portray epic stories. These dance forms require years of rigorous training and discipline to master.</p>
+            <p>Indian classical music is divided into two major traditions: Hindustani (North Indian) and Carnatic (South Indian), both rooted in ancient texts and theories of raga (melodic framework) and tala (rhythmic cycle). Traditional instruments like the sitar, tabla, veena, sarod, flute, and mridangam create soul-stirring melodies that evoke deep emotions and spiritual experiences. Legendary musicians like Ravi Shankar and M.S. Subbulakshmi have brought Indian classical music to global audiences.</p>
+            <p>Indian cinema, particularly Bollywood based in Mumbai, has become a cultural phenomenon producing over 1,800 films annually - more than any other film industry in the world. Bollywood films uniquely blend drama, romance, action, comedy, and elaborate song-and-dance sequences, creating a distinctive storytelling style that has captivated audiences globally and influenced world cinema.</p>
+        </div>
+        <div class="content-image">💃</div>
+    </section>
+
+    <section class="content-section">
+        <div class="content-text">
+            <h2>Spiritual Heritage & Practices</h2>
+            <p>India is revered as the spiritual homeland of humanity and the birthplace of four major world religions: Hinduism (the world's third-largest religion), Buddhism (founded by Gautama Buddha), Jainism (emphasizing non-violence and truth), and Sikhism (teaching equality and service). This spiritual heritage has profoundly influenced philosophy, ethics, and way of life not just in India but across the world for millennia.</p>
+            <p>The ancient practice of yoga, which originated in India over 5,000 years ago, has now become a global phenomenon embraced by millions for its benefits to physical, mental, and spiritual well-being. The word "yoga" comes from Sanskrit meaning "union" - the union of body, mind, and spirit. Ayurveda, India's traditional system of medicine dating back over 3,000 years, focuses on holistic healing using natural herbs, dietary principles, and lifestyle practices. Both yoga and Ayurveda are recognized by the World Health Organization and practiced worldwide.</p>
+            <p>India's cities like Varanasi (one of the world's oldest continuously inhabited cities), Rishikesh (the "Yoga Capital of the World"), Haridwar, and Bodh Gaya are important spiritual centers that attract seekers, pilgrims, and spiritual tourists from around the globe. The sacred Ganges River, considered holy in Hinduism, flows through northern India and is central to countless religious practices and rituals.</p>
+            <p>The philosophical concept of "Vasudhaiva Kutumbakam" (the world is one family) from ancient Indian texts reflects India's inclusive approach to diversity and coexistence. India's constitution guarantees freedom of religion, and the country celebrates this diversity with mutual respect, harmony, and the understanding that different paths can lead to the same truth. This spirit of pluralism and tolerance has been a defining characteristic of Indian civilization throughout its history.</p>
+
+            <div class="highlight-box">
+                <h3>🕉️ Ancient Wisdom, Modern Relevance</h3>
+                <p>India's spiritual practices like meditation, yoga, and the philosophy of "Ahimsa" (non-violence) taught by Mahatma Gandhi have influenced global peace movements, wellness practices, and mindfulness trends worldwide. June 21 is now celebrated as International Yoga Day by the United Nations!</p>
+            </div>
+        </div>
+        <div class="content-image">🕉️</div>
+    </section>
+
+</div>
+
+<footer>
+    <p class="footer-quote">"Sarve Bhavantu Sukhinah" - May all be happy, may all be free from disease</p>
+    <p>© 2025 Incredible India Website | Celebrating Unity in Diversity</p>
+</footer>
+```
+
+</body>
+</html>

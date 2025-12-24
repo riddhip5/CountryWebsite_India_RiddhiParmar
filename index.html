@@ -1,44 +1,610 @@
 <!DOCTYPE html>
-<!-- WD Lesson 2.6: 
-     How can we create a website?
-     How can we add CSS to a web page? -->
-
-<!-- Resources 
-     https://slickplan.com/blog/types-of-website-structure 
-     https://www.w3schools.com/css/css_website_layout.asp
-     https://www.w3schools.com/css/default.asp 
-     https://www.w3schools.com/css/css_howto.asp
--->
-<html>
-  <head>
-    <title>WD Lesson 2.6 Practical</title>
-    <link href="style.css" rel="stylesheet" type="text/css" />
-    <script src="script.js"></script>
+<head>
+    <title>Incredible India - Home</title>
     <style>
-      /* Challenge 6: Using internal styling,  change the color of the web page.
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-      /* Further challenges are located in style.css  */
+```
+    body {
+        font-family: 'Georgia', serif;
+        line-height: 1.6;
+        color: #333;
+        background: #FFF8F0;
+    }
 
-      /* Challenge 12: Create the other pages in the sitemap using index.html as the template. 
-                       Modify the heading in the banner container appropriately to match the topic of the web page.
-                       Modify the image included to match the topic of the web page.
-                       Provide an appropriate paragraph to the main container to match the topic of the web page.
+    /* Indian Flag Strip */
+    .flag-strip {
+        height: 8px;
+        background: linear-gradient(to right, 
+            #FF9933 0%, #FF9933 33.33%, 
+            #FFFFFF 33.33%, #FFFFFF 66.66%, 
+            #138808 66.66%, #138808 100%);
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 2000;
+    }
 
-      */
-      
-    </style>
-  </head>
-  <body>
-    <!-- Challenge 1: Create the navigation bar in support of the sitemap associated with the website. -->
+    /* Navigation */
+    nav {
+        background: linear-gradient(135deg, #2C3E50 0%, #34495E 100%);
+        padding: 1rem 0;
+        position: sticky;
+        top: 8px;
+        z-index: 1000;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        border-bottom: 4px solid #FF9933;
+    }
 
-    <!-- Challenge 2: Create a banner container with heading of "Web Development".  Give it a class of "banner".-->
+    .nav-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
 
-    <div class="main">
-      <!-- Challenge 3: Add the image of webicons.png-->
-      <!-- Challenge 4: Using inline styling, resize the above image appropriately -->
-      <!-- Challenge 5: Write a paragraph describing web development.  Discuss the purpose of HTML, CSS and JavaScript -->
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
 
+    .flag-icon {
+        width: 50px;
+        height: 33px;
+        border: 2px solid white;
+        border-radius: 3px;
+        background: linear-gradient(to bottom, 
+            #FF9933 0%, #FF9933 33.33%, 
+            #FFFFFF 33.33%, #FFFFFF 66.66%, 
+            #138808 66.66%, #138808 100%);
+        position: relative;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    .flag-icon::after {
+        content: '☸';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: #000080;
+        font-size: 12px;
+    }
+
+    .logo-text {
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: #FF9933;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+    }
+
+    .nav-links a {
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        padding: 0.7rem 1.5rem;
+        border-radius: 25px;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+    }
+
+    .nav-links a:hover {
+        background: rgba(255, 153, 51, 0.2);
+        border: 2px solid #FF9933;
+        transform: translateY(-2px);
+    }
+
+    .nav-links a.active {
+        background: #FF9933;
+        color: white;
+        box-shadow: 0 4px 10px rgba(255, 153, 51, 0.4);
+    }
+
+    /* Hero Section with Traditional Pattern */
+    .hero {
+        background: linear-gradient(rgba(255, 153, 51, 0.85), rgba(19, 136, 8, 0.85)),
+                    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="white" stroke-width="0.5" opacity="0.1"/><circle cx="50" cy="50" r="30" fill="none" stroke="white" stroke-width="0.5" opacity="0.1"/><circle cx="50" cy="50" r="20" fill="none" stroke="white" stroke-width="0.5" opacity="0.1"/></svg>');
+        background-size: cover;
+        min-height: 600px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: white;
+        padding: 2rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 10px,
+            rgba(255,255,255,0.03) 10px,
+            rgba(255,255,255,0.03) 20px
+        );
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero h1 {
+        font-size: 4.5rem;
+        margin-bottom: 1rem;
+        text-shadow: 3px 3px 8px rgba(0,0,0,0.5);
+        animation: fadeInDown 1s ease;
+    }
+
+    .hero .subtitle {
+        font-size: 1.8rem;
+        margin-bottom: 2rem;
+        text-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+        animation: fadeInUp 1.2s ease;
+    }
+
+    .namaste {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        animation: bounce 2s infinite;
+    }
+
+    @keyframes fadeInDown {
+        from {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+
+    /* Container */
+    .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 4rem 5%;
+    }
+
+    /* Welcome Section with Mandala Design */
+    .welcome {
+        text-align: center;
+        margin-bottom: 4rem;
+        padding: 3rem;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        border-top: 5px solid #FF9933;
+        border-bottom: 5px solid #138808;
+        position: relative;
+    }
+
+    .welcome::before,
+    .welcome::after {
+        content: '✦';
+        position: absolute;
+        font-size: 2rem;
+        color: #FF9933;
+    }
+
+    .welcome::before {
+        top: 10px;
+        left: 20px;
+    }
+
+    .welcome::after {
+        bottom: 10px;
+        right: 20px;
+        color: #138808;
+    }
+
+    .welcome h2 {
+        font-size: 3rem;
+        color: #FF9933;
+        margin-bottom: 1.5rem;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .welcome p {
+        font-size: 1.3rem;
+        color: #555;
+        line-height: 2;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    /* Stats Cards with Indian Colors */
+    .stats {
+        display: flex;
+        gap: 2rem;
+        margin: 4rem 0;
+        flex-wrap: wrap;
+    }
+
+    .stat-card {
+        flex: 1;
+        min-width: 220px;
+        text-align: center;
+        padding: 2.5rem 1.5rem;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .stat-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(to right, #FF9933, #FFFFFF, #138808);
+    }
+
+    .stat-card:hover {
+        transform: translateY(-15px) scale(1.05);
+        box-shadow: 0 15px 40px rgba(255, 153, 51, 0.3);
+    }
+
+    .stat-icon {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+        filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2));
+    }
+
+    .stat-number {
+        font-size: 2.8rem;
+        font-weight: bold;
+        color: #FF9933;
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+        color: #666;
+        font-size: 1.1rem;
+        font-weight: 600;
+    }
+
+    /* Feature Cards Section */
+    .section-title {
+        text-align: center;
+        font-size: 2.8rem;
+        color: #138808;
+        margin: 4rem 0 3rem;
+        position: relative;
+        padding-bottom: 1rem;
+    }
+
+    .section-title::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 150px;
+        height: 4px;
+        background: linear-gradient(to right, #FF9933, #138808);
+        border-radius: 2px;
+    }
+
+    .features {
+        display: flex;
+        gap: 2.5rem;
+        margin-top: 3rem;
+        flex-wrap: wrap;
+    }
+
+    .feature-card {
+        flex: 1;
+        min-width: 300px;
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        transition: all 0.4s ease;
+        border: 3px solid transparent;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    }
+
+    .feature-card:nth-child(1) {
+        border-color: #FF9933;
+    }
+
+    .feature-card:nth-child(1):hover {
+        border-color: #FF9933;
+        box-shadow: 0 15px 40px rgba(255, 153, 51, 0.4);
+    }
+
+    .feature-card:nth-child(2) {
+        border-color: #000080;
+    }
+
+    .feature-card:nth-child(2):hover {
+        border-color: #000080;
+        box-shadow: 0 15px 40px rgba(0, 0, 128, 0.4);
+    }
+
+    .feature-card:nth-child(3) {
+        border-color: #138808;
+    }
+
+    .feature-card:nth-child(3):hover {
+        border-color: #138808;
+        box-shadow: 0 15px 40px rgba(19, 136, 8, 0.4);
+    }
+
+    .feature-image {
+        height: 250px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 6rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .feature-card:nth-child(1) .feature-image {
+        background: linear-gradient(135deg, #FFF4E6 0%, #FFE0B2 50%, #FF9933 100%);
+    }
+
+    .feature-card:nth-child(2) .feature-image {
+        background: linear-gradient(135deg, #E8EAF6 0%, #C5CAE9 50%, #000080 100%);
+    }
+
+    .feature-card:nth-child(3) .feature-image {
+        background: linear-gradient(135deg, #E8F5E9 0%, #A5D6A7 50%, #138808 100%);
+    }
+
+    .feature-image::before {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle, transparent 30%, rgba(255,255,255,0.1) 70%);
+        animation: pulse 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% { opacity: 0.5; }
+        50% { opacity: 1; }
+    }
+
+    .feature-content {
+        padding: 2.5rem;
+    }
+
+    .feature-content h3 {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+        color: #333;
+    }
+
+    .feature-content p {
+        color: #666;
+        margin-bottom: 1.8rem;
+        line-height: 1.8;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 1rem 2rem;
+        background: linear-gradient(135deg, #FF9933, #FF7700);
+        color: white;
+        text-decoration: none;
+        border-radius: 30px;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(255, 153, 51, 0.3);
+    }
+
+    .btn:hover {
+        background: linear-gradient(135deg, #138808, #0D6006);
+        transform: scale(1.08);
+        box-shadow: 0 6px 25px rgba(19, 136, 8, 0.4);
+    }
+
+    /* Footer with Traditional Design */
+    footer {
+        background: linear-gradient(135deg, #2C3E50 0%, #1a252f 100%);
+        color: white;
+        text-align: center;
+        padding: 3rem 5%;
+        margin-top: 4rem;
+        border-top: 5px solid #FF9933;
+        position: relative;
+    }
+
+    footer::before {
+        content: '';
+        position: absolute;
+        top: -5px;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(to right, 
+            #FF9933 0%, #FF9933 33.33%, 
+            #FFFFFF 33.33%, #FFFFFF 66.66%, 
+            #138808 66.66%, #138808 100%);
+    }
+
+    .footer-content h3 {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+        color: #FF9933;
+    }
+
+    .footer-content p {
+        margin: 0.8rem 0;
+        color: #95A5A6;
+    }
+
+    .footer-quote {
+        font-style: italic;
+        font-size: 1.2rem;
+        color: #ECF0F1;
+        margin: 1.5rem 0;
+        padding: 1rem;
+        border-left: 3px solid #138808;
+        border-right: 3px solid #FF9933;
+    }
+</style>
+```
+
+</head>
+<body>
+    <!-- Indian Flag Strip -->
+    <div class="flag-strip"></div>
+
+```
+<!-- Navigation -->
+<nav>
+    <div class="nav-container">
+        <div class="logo">
+            <div class="flag-icon"></div>
+            <span class="logo-text">INCREDIBLE INDIA</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="landmarks.html">Landmarks</a></li>
+            <li><a href="culture.html">Culture</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="namaste">🙏</div>
+        <h1>Namaste & Welcome to India</h1>
+        <p class="subtitle">Discover the Land of Heritage, Diversity & Timeless Beauty</p>
+    </div>
+</section>
+
+<!-- Main Content -->
+<div class="container">
+    <!-- Welcome Section -->
+    <section class="welcome">
+        <h2>Experience Incredible India</h2>
+        <p>India is a vibrant tapestry of cultures, traditions, and landscapes that has captivated travelers and scholars for millennia. From the snow-capped peaks of the majestic Himalayas in the north to the pristine tropical shores of Kerala in the south, from ancient monuments that whisper tales of bygone empires to bustling modern metropolises that pulse with innovation, India offers an unparalleled journey through time and diversity. With over 1.4 billion people speaking hundreds of languages and practicing diverse faiths in harmony, India stands proud as the world's largest democracy and a living testament to the beautiful philosophy of "Unity in Diversity."</p>
+    </section>
+
+    <!-- Stats Section -->
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-number">1.4B+</div>
+            <div class="stat-label">Population</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🗺️</div>
+            <div class="stat-number">28</div>
+            <div class="stat-label">States & 8 UTs</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🗣️</div>
+            <div class="stat-number">22</div>
+            <div class="stat-label">Official Languages</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🏛️</div>
+            <div class="stat-number">5000+</div>
+            <div class="stat-label">Years of History</div>
+        </div>
     </div>
 
-  </body>
+    <!-- Features Section -->
+    <h2 class="section-title">Explore the Wonders of India</h2>
+    
+    <div class="features">
+        <div class="feature-card">
+            <div class="feature-image">🕌</div>
+            <div class="feature-content">
+                <h3>Landmarks & Monuments</h3>
+                <p>Journey through architectural marvels that span thousands of years. Discover the breathtaking Taj Mahal, one of the Seven Wonders of the World, explore ancient temples adorned with intricate carvings, and walk through majestic forts and palaces that tell stories of valor, romance, and artistic excellence.</p>
+                <a href="landmarks.html" class="btn">Explore Landmarks →</a>
+            </div>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-image">💃</div>
+            <div class="feature-content">
+                <h3>Culture & Traditions</h3>
+                <p>Immerse yourself in the vibrant cultural heritage of India. Experience colorful festivals like Diwali and Holi that bring communities together, witness mesmerizing classical dance forms that tell ancient stories, and discover the spiritual practices and philosophies that have influenced the world for centuries.</p>
+                <a href="culture.html" class="btn">Discover Culture →</a>
+            </div>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-image">📸</div>
+            <div class="feature-content">
+                <h3>Photo Gallery</h3>
+                <p>Browse through a stunning visual collection capturing India's incredible diversity. From the majestic Himalayan peaks to tropical beaches, from bustling street markets to serene temples, witness the beautiful contrast between ancient traditions and modern progress that makes India truly unique.</p>
+                <a href="gallery.html" class="btn">View Gallery →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-content">
+        <h3>🇮🇳 Incredible India</h3>
+        <p class="footer-quote">"Atithi Devo Bhava" - The Guest is God</p>
+        <p>© 2025 Incredible India Website Project</p>
+        <p>Celebrating Indian Heritage, Culture & Diversity</p>
+        <p style="font-size: 0.9rem; margin-top: 1.5rem; color: #7F8C8D;">
+            Educational Project | Created with HTML & CSS
+        </p>
+    </div>
+</footer>
+```
+
+</body>
 </html>
